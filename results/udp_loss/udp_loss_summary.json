@@ -1,0 +1,73 @@
+{
+  "measured_utc": "2026-11-27T23:43:46.993298+00:00",
+  "system": "Windows-11-10.0.26300-SP0",
+  "python": "3.13.14",
+  "method": "Seeded sender-side omission of UDP DATA only; actual loopback sockets; no TCP, RTT or control impairment",
+  "groups": [
+    {
+      "protocol": "TCP",
+      "configured_pct": 0,
+      "trials": 5,
+      "sent": 1112,
+      "received": 1112,
+      "omissions": 0,
+      "observed_udp_loss_pct": null,
+      "median_goodput_mbps": 1.8185241630240534,
+      "median_trial_mean_rtt_ms": 0.11915999984921655,
+      "rtt_replies": 50,
+      "rtt_timeouts": 0
+    },
+    {
+      "protocol": "UDP",
+      "configured_pct": 0,
+      "trials": 5,
+      "sent": 1112,
+      "received": 1112,
+      "omissions": 0,
+      "observed_udp_loss_pct": 0.0,
+      "median_goodput_mbps": 1.8181967237691328,
+      "median_trial_mean_rtt_ms": 0.10809999976117979,
+      "rtt_replies": 50,
+      "rtt_timeouts": 0
+    },
+    {
+      "protocol": "UDP",
+      "configured_pct": 1,
+      "trials": 5,
+      "sent": 1113,
+      "received": 1100,
+      "omissions": 13,
+      "observed_udp_loss_pct": 1.1680143755615453,
+      "median_goodput_mbps": 1.801657884337463,
+      "median_trial_mean_rtt_ms": 0.10032999980467139,
+      "rtt_replies": 50,
+      "rtt_timeouts": 0
+    },
+    {
+      "protocol": "UDP",
+      "configured_pct": 5,
+      "trials": 5,
+      "sent": 1110,
+      "received": 1065,
+      "omissions": 45,
+      "observed_udp_loss_pct": 4.054054054054054,
+      "median_goodput_mbps": 1.73651280993997,
+      "median_trial_mean_rtt_ms": 0.11541000003489899,
+      "rtt_replies": 50,
+      "rtt_timeouts": 0
+    },
+    {
+      "protocol": "UDP",
+      "configured_pct": 10,
+      "trials": 5,
+      "sent": 1110,
+      "received": 999,
+      "omissions": 111,
+      "observed_udp_loss_pct": 10.0,
+      "median_goodput_mbps": 1.6376330964198853,
+      "median_trial_mean_rtt_ms": 0.11387999993530684,
+      "rtt_replies": 50,
+      "rtt_timeouts": 0
+    }
+  ]
+}

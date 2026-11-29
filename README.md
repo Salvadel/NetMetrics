@@ -1,36 +1,50 @@
-# NetMetrics
+# CPSC 462 TCP and UDP Metric Application
 
-NetMetrics is a Python-based network performance analysis application designed to evaluate and compare TCP and UDP transport-layer protocols through controlled network experiments.
+Version 1.0 · Salvatore DeLuca, Atticus Usseglio, & Ryan Miller
 
-The application uses a client-server architecture to measure payload goodput, round-trip latency (RTT), and UDP packet loss. It provides both a graphical desktop interface and a command-line interface, supporting local and remote network testing.
+NetMetrics compares TCP and UDP with matched settings. The desktop interface starts its own localhost server, shows trial results as they arrive, and exports a CSV. The command line client and server can also be used from separate lab computers.
 
-## Features
+## Run the desktop interface
 
-- TCP and UDP performance comparison
-- Round-trip latency measurement
-- Payload goodput measurement
-- UDP packet loss detection
-- Configurable transmission rates, payload sizes, and test durations
-- Local and remote client-server testing
-- Graphical and command-line interfaces
-- CSV results export
-- Automated software verification
+Use Python 3.10 or later with Tkinter. Run `python3 -m tkinter` to check that Tk is available. No third-party Python packages are used. On Windows, use `py -3` where the examples use `python3`.
 
-## Experimental Validation
+1. Unzip the package and open a terminal in **CPSC 462 Application**.
+2. Run `python3 netmetrics_gui.py`.
+3. Leave **This computer** and **Both** selected. Click **Run trials**.
+4. Inspect RTT, goodput, UDP loss and sent/received counts. Click **Export CSV** and choose an output location. Export saves all displayed trials. **Clear results** resets the current table.
+5. **Stop after trial** retains completed rows and prevents the next trial from starting. If a remote peer stalls, the current trial may wait for its socket timeout.
 
-NetMetrics was evaluated through 85 experimental trials and 18 passing automated tests. Testing included loopback communication, controlled UDP message omission, and isolated virtual network experiments with configurable network-layer packet loss.
+## Command line and lab mode
 
-The virtual network experiments demonstrated TCP's retransmission and reliable delivery mechanisms compared to UDP's lack of guaranteed delivery under controlled network impairment.
+On the same computer, open two terminals:
 
-## Technologies
+```sh
+python3 netmetrics.py server
+python3 netmetrics.py client --output local_results.csv
+```
 
-- Python
-- TCP/IP and UDP
-- Socket programming
-- Tkinter
-- Multithreading
-- Linux network namespaces
-- Virtual Ethernet interfaces
-- CSV data analysis
+For a two-computer run, start the server on an authorized lab machine using `python3 netmetrics.py server --bind SERVER_IPV4 --port 46200`. Replace `SERVER_IPV4` with that computer's lab IPv4 address. On the client, select **Remote lab server** in the GUI or run `python3 netmetrics.py client --host SERVER_IPV4 --port 46200 --output lan_results.csv`. Run one client at a time. The client needs to reach TCP port 46200 (or the specified TCP port) and the ephemeral UDP port announced by the server for each UDP trial. Use a controlled lab network and close the server after use. The application does not provide authentication or encryption.
 
-Developed as a final project for CPSC 462: Computer Networks at Embry-Riddle Aeronautical University.
+A transport failure can leave prior rows available. The CLI appends completed records after checking any existing CSV header. The GUI exports a snapshot of the displayed rows. See `CSV_SCHEMA.md` for units and fields.
+
+## Measurements and limits
+
+- **RTT (ms)** is elapsed time for a matching application echo. Two warm-ups are excluded. UDP echo timeouts are tracked separately, and only replies contribute to the mean.
+- **Goodput (Mbps)** is unique payload bytes received × 8 ÷ measured bulk-send seconds ÷ 1,000,000. Setup, echoes, headers and the UDP grace interval are excluded from the timing denominator.
+- **UDP loss (%)** is 100 × (actual sent − unique received) ÷ actual sent. A 250 ms grace period allows late bulk deliveries. Duplicate IDs count once. TCP loss is blank because TCP retransmissions are not exposed by this application.
+- **Bounds.** A trial accepts 0.1–2.0 Mbps offered payload, a 0.25–5 s send window, 64–1,200 byte payloads, and 1–20 RTT probes. A batch allows 1–10 trials per protocol. Each trial schedules up to 1.25 MB of bulk payload. Headers, echoes and TCP retransmissions add wire traffic.
+
+## Reproduce the checks
+
+```sh
+python3 -m unittest discover -s tests -v
+python3 measure_loopback.py --output-dir my_evidence
+```
+
+The packaged evidence records 20 trials, with five per protocol at 0.5 and 1.0 Mbps. It also records the output of 18 passing automated tests. These trials used one macOS computer over IPv4 loopback. They measure local application behavior. Cross-host LAN behavior and other operating systems remain unverified.
+
+## References
+
+- TCP: https://www.rfc-editor.org/rfc/rfc9293.html
+- UDP: https://www.rfc-editor.org/rfc/rfc768.html
+- UDP usage guidance: https://www.rfc-editor.org/rfc/rfc8085.html

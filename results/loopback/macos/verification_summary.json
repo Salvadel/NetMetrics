@@ -1,0 +1,110 @@
+{
+  "version": "1.0",
+  "scope": "IPv4 loopback, one macOS host",
+  "measured_utc": "2026-11-18T19:42:15.278725+00:00",
+  "system": "macOS-27.2.1-arm64-arm-64bit",
+  "python": "3.12.14",
+  "duration_s": 1,
+  "payload_bytes": 1024,
+  "rtt_probes_per_trial": 10,
+  "trials_per_protocol_per_condition": 5,
+  "cooldown_s": 0.25,
+  "groups": [
+    {
+      "rate_mbps": 0.5,
+      "protocol": "TCP",
+      "trials": 5,
+      "median_goodput_mbps": 0.41717846939160863,
+      "goodput_range_mbps": [
+        0.41625969602601076,
+        0.42437839954880124
+      ],
+      "median_trial_mean_rtt_ms": 0.1823750000767177,
+      "trial_mean_rtt_range_ms": [
+        0.12818340001103934,
+        0.2320414996574982
+      ],
+      "sent": 256,
+      "received": 256,
+      "rtt_timeouts": 0,
+      "udp_loss_percent": null
+    },
+    {
+      "rate_mbps": 0.5,
+      "protocol": "UDP",
+      "trials": 5,
+      "median_goodput_mbps": 0.4175624972126276,
+      "goodput_range_mbps": [
+        0.4165476854219479,
+        0.4256705821555061
+      ],
+      "median_trial_mean_rtt_ms": 0.2387750997513649,
+      "trial_mean_rtt_range_ms": [
+        0.20532499966066098,
+        0.2787833002003026
+      ],
+      "sent": 257,
+      "received": 257,
+      "rtt_timeouts": 0,
+      "udp_loss_percent": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "rate_mbps": 1.0,
+      "protocol": "TCP",
+      "trials": 5,
+      "median_goodput_mbps": 0.8186087598225936,
+      "goodput_range_mbps": [
+        0.8096524733528616,
+        0.8273462196245928
+      ],
+      "median_trial_mean_rtt_ms": 0.16044179992604768,
+      "trial_mean_rtt_range_ms": [
+        0.14705840021633776,
+        0.19098330012639053
+      ],
+      "sent": 501,
+      "received": 501,
+      "rtt_timeouts": 0,
+      "udp_loss_percent": null
+    },
+    {
+      "rate_mbps": 1.0,
+      "protocol": "UDP",
+      "trials": 5,
+      "median_goodput_mbps": 0.8189993795509648,
+      "goodput_range_mbps": [
+        0.8187310374118401,
+        0.8269775469695266
+      ],
+      "median_trial_mean_rtt_ms": 0.22682489980070386,
+      "trial_mean_rtt_range_ms": [
+        0.19278320014564088,
+        0.26654590019461466
+      ],
+      "sent": 502,
+      "received": 502,
+      "rtt_timeouts": 0,
+      "udp_loss_percent": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "automated_tests": 18,
+  "measured_trials": 20,
+  "two_computer_lan_test": "Not run",
+  "desktop_smoke": {
+    "scope": "same-host GUI on macOS",
+    "displayed_rows": 6,
+    "exported_rows": 6
+  }
+}

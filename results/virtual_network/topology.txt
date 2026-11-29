@@ -1,0 +1,10 @@
+Client namespace:
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+h0@if3           UP             10.77.0.1/24 fe80::f052:78ff:fe12:4b31/64 
+Server namespace:
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+h1@if5           UP             10.77.0.2/24 fe80::4c9:e1ff:feef:27fa/64 
+Relay namespace:
+lo               DOWN           00:00:00:00:00:00 <LOOPBACK> 
+r0@if2           UP             16:32:0f:a4:63:9e <BROADCAST,MULTICAST,UP,LOWER_UP> 
+r1@if4           UP             02:8c:03:17:31:79 <BROADCAST,MULTICAST,UP,LOWER_UP> 

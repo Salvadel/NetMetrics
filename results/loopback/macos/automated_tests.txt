@@ -1,0 +1,23 @@
+test_alternating_pairs_share_settings (test_gui_workflow.WorkflowTests.test_alternating_pairs_share_settings) ... ok
+test_inputs_are_validated_before_start (test_gui_workflow.WorkflowTests.test_inputs_are_validated_before_start) ... ok
+test_local_run_delivers_both_protocols_and_exports (test_gui_workflow.WorkflowTests.test_local_run_delivers_both_protocols_and_exports) ... ok
+test_stop_after_current_trial_keeps_completed_result (test_gui_workflow.WorkflowTests.test_stop_after_current_trial_keeps_completed_result) ... ok
+test_slow_scheduling_stops_bulk_and_reports_actual_sent_count (test_netmetrics.DeadlineTests.test_slow_scheduling_stops_bulk_and_reports_actual_sent_count) ... ok
+test_csv_append_keeps_one_header_and_all_trials (test_netmetrics.ExportTests.test_csv_append_keeps_one_header_and_all_trials) ... ok
+test_export_rejects_an_incompatible_existing_header (test_netmetrics.ExportTests.test_export_rejects_an_incompatible_existing_header) ... ok
+test_oversized_frame_is_rejected_before_reading_body (test_netmetrics.FramingTests.test_oversized_frame_is_rejected_before_reading_body) ... ok
+test_tcp_frames_survive_split_writes (test_netmetrics.FramingTests.test_tcp_frames_survive_split_writes) ... ok
+test_truncated_frame_reports_disconnect (test_netmetrics.FramingTests.test_truncated_frame_reports_disconnect) ... ok
+test_config_rejects_settings_outside_limits (test_netmetrics.MeasurementTests.test_config_rejects_settings_outside_limits) ... ok
+test_default_budget_is_bounded (test_netmetrics.MeasurementTests.test_default_budget_is_bounded) ... ok
+test_duplicate_and_reordered_datagrams_do_not_hide_loss (test_netmetrics.MeasurementTests.test_duplicate_and_reordered_datagrams_do_not_hide_loss) ... ok
+test_goodput_uses_payload_bits_and_decimal_megabits (test_netmetrics.MeasurementTests.test_goodput_uses_payload_bits_and_decimal_megabits) ... ok
+test_missing_server_is_reported_as_connection_error (test_netmetrics.TrialTests.test_missing_server_is_reported_as_connection_error) ... ok
+test_server_rejects_invalid_remote_configuration (test_netmetrics.TrialTests.test_server_rejects_invalid_remote_configuration) ... ok
+test_tcp_and_udp_report_receiver_verified_payload (test_netmetrics.TrialTests.test_tcp_and_udp_report_receiver_verified_payload) ... ok
+test_udp_missing_and_duplicate_frames_report_real_loss (test_netmetrics.TrialTests.test_udp_missing_and_duplicate_frames_report_real_loss) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 6.328s
+
+OK

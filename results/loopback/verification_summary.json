@@ -1,0 +1,110 @@
+{
+  "version": "1.0",
+  "scope": "IPv4 loopback, one Windows host",
+  "measured_utc": "2026-11-27T23:21:42.799458+00:00",
+  "system": "Windows-11-10.0.26300-SP0",
+  "python": "3.13.14",
+  "duration_s": 1,
+  "payload_bytes": 1024,
+  "rtt_probes_per_trial": 10,
+  "trials_per_protocol_per_condition": 5,
+  "cooldown_s": 0.25,
+  "groups": [
+    {
+      "rate_mbps": 0.5,
+      "protocol": "TCP",
+      "trials": 5,
+      "median_goodput_mbps": 0.4914471675298777,
+      "goodput_range_mbps": [
+        0.4912838889631025,
+        0.49150171613596005
+      ],
+      "median_trial_mean_rtt_ms": 0.10293999994246406,
+      "trial_mean_rtt_range_ms": [
+        0.10033999997176579,
+        0.1139099999818427
+      ],
+      "sent": 300,
+      "received": 300,
+      "rtt_timeouts": 0,
+      "udp_loss_percent": null
+    },
+    {
+      "rate_mbps": 0.5,
+      "protocol": "UDP",
+      "trials": 5,
+      "median_goodput_mbps": 0.49144593909666784,
+      "goodput_range_mbps": [
+        0.4913838375386434,
+        0.4996679292888957
+      ],
+      "median_trial_mean_rtt_ms": 0.07926999987830641,
+      "trial_mean_rtt_range_ms": [
+        0.0615500000094471,
+        0.09146000020336942
+      ],
+      "sent": 302,
+      "received": 302,
+      "rtt_timeouts": 0,
+      "udp_loss_percent": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "rate_mbps": 1.0,
+      "protocol": "TCP",
+      "trials": 5,
+      "median_goodput_mbps": 0.9663733357993881,
+      "goodput_range_mbps": [
+        0.966133997800538,
+        0.9664815500800467
+      ],
+      "median_trial_mean_rtt_ms": 0.09778000012374832,
+      "trial_mean_rtt_range_ms": [
+        0.08711999998922693,
+        0.1289199998609547
+      ],
+      "sent": 590,
+      "received": 590,
+      "rtt_timeouts": 0,
+      "udp_loss_percent": null
+    },
+    {
+      "rate_mbps": 1.0,
+      "protocol": "UDP",
+      "trials": 5,
+      "median_goodput_mbps": 0.9662926739546316,
+      "goodput_range_mbps": [
+        0.9583335708006134,
+        0.9664903435551154
+      ],
+      "median_trial_mean_rtt_ms": 0.07361999987551826,
+      "trial_mean_rtt_range_ms": [
+        0.07132999990062672,
+        0.08639000006951392
+      ],
+      "sent": 589,
+      "received": 589,
+      "rtt_timeouts": 0,
+      "udp_loss_percent": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "automated_tests": 18,
+  "measured_trials": 20,
+  "two_computer_lan_test": "Not run",
+  "desktop_smoke": {
+    "scope": "same-host GUI on Windows",
+    "displayed_rows": 6,
+    "exported_rows": 6
+  }
+}
