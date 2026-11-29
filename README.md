@@ -165,7 +165,7 @@ NetMetrics/
 │   ├── udp_loss/
 │   └── virtual_network/
 ├── results/
-│   ├── loopback/                 # Windows results and macos/ dataset
+│   ├── loopback/                # Windows results and macos/ dataset
 │   ├── udp_loss/
 │   └── virtual_network/
 ├── docs/                        # Final report and CSV schema
